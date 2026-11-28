@@ -16,18 +16,27 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7plus-6.0.9-arm64-v8a.apk` | 手机版 6.0.9 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7plus-6.0.9-armeabi-v7a.apk` | 手机版 6.0.9 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7plus-6.0.9-arm64-v8a.apk` | TV 版 6.0.9 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7plus-6.0.9-armeabi-v7a.apk` | TV 版 6.0.9 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.0.9-armeabi-v7a.apk` | 手机版 6.0.9 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.0.9-armeabi-v7a.apk` | TV 版 6.0.9 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.0.9.dmg` | macOS 6.0.9 — Apple 芯片 |
-| `siyecao-windows-6.0.9-win32-x64.zip` | Windows 6.0.9 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-mobile-android7+-6.1.2-arm64-v8a.apk` | 手机版 6.1.2 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.1.2-armeabi-v7a.apk` | 手机版 6.1.2 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.1.2-arm64-v8a.apk` | TV 版 6.1.2 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.1.2-armeabi-v7a.apk` | TV 版 6.1.2 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.1.2-armeabi-v7a.apk` | 手机版 6.1.2 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.1.2-armeabi-v7a.apk` | TV 版 6.1.2 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.1.2.dmg` | macOS 6.1.2 — Apple 芯片 |
+| `siyecao-windows-6.1.2-win32-x64.zip` | Windows 6.1.2 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
 ## 更新记录
+
+### 6.1.2
+- 聚合首页提速：首屏优先出「电影 / 电视剧」，其余分类后台增量补全，安卓端冷启动更快出封面
+- 分类命名与 macOS 对齐：综艺 / 动漫 / 纪录片统一归类，不再出现「综艺片」等旧名
+- TV 分类条首批展示更多分类并铺满整行，右侧不再留白，避免误以为没有更多分类
+- 分类翻页去重：同一部影片不会因翻页或不同线路重复出现
+- 修复分类页首次进入只有一两部影片的问题：自动从上次位置继续扫描源并静默补齐
+- 修复冷启动后进入分类偶发一直转圈、空白的 bug
+- 手机端取消首页右上角多余的「清空播放记录」菜单（播放记录页已支持一键清空）
 
 ### 6.0.9
 - 全平台新增一键清空全部播放记录、一键清空全部收藏按钮，样式与应用主题一致
