@@ -16,18 +16,25 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.1.2-arm64-v8a.apk` | 手机版 6.1.2 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.1.2-armeabi-v7a.apk` | 手机版 6.1.2 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.1.2-arm64-v8a.apk` | TV 版 6.1.2 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.1.2-armeabi-v7a.apk` | TV 版 6.1.2 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.1.2-armeabi-v7a.apk` | 手机版 6.1.2 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.1.2-armeabi-v7a.apk` | TV 版 6.1.2 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.1.2.dmg` | macOS 6.1.2 — Apple 芯片 |
-| `siyecao-windows-6.1.2-win32-x64.zip` | Windows 6.1.2 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-mobile-android7+-6.1.3-arm64-v8a.apk` | 手机版 6.1.3 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.1.3-armeabi-v7a.apk` | 手机版 6.1.3 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.1.3-arm64-v8a.apk` | TV 版 6.1.3 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.1.3-armeabi-v7a.apk` | TV 版 6.1.3 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.1.3-armeabi-v7a.apk` | 手机版 6.1.3 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.1.3-armeabi-v7a.apk` | TV 版 6.1.3 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.1.3.dmg` | macOS 6.1.3 — Apple 芯片 |
+| `siyecao-windows-6.1.3-win32-x64.zip` | Windows 6.1.3 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
 ## 更新记录
+
+### 6.1.3
+- 新增「卡顿自动换线路」：同一条线路 10 秒内缓冲 2 次，或 90 秒内频繁缓冲，自动切到更快线路并续播
+- 自动换线会避开刚卡过的线路，切完 30 秒内不再连续切换，避免线路来回横跳
+- 整个聚合池的线路与片源都试过仍然卡顿时，停止自动切换并提示「当前片源普遍卡顿，可手动换线路」
+- 起播、暂停、快进快退、片尾阶段不做卡顿换线，避免误切
+- macOS / Windows 客户端本次未改动，仍为 6.1.2 同版本内容
 
 ### 6.1.2
 - 聚合首页提速：首屏优先出「电影 / 电视剧」，其余分类后台增量补全，安卓端冷启动更快出封面
