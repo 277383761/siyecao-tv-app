@@ -16,18 +16,23 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.1.5-arm64-v8a.apk` | 手机版 6.1.5 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.1.5-armeabi-v7a.apk` | 手机版 6.1.5 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.1.5-arm64-v8a.apk` | TV 版 6.1.5 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.1.5-armeabi-v7a.apk` | TV 版 6.1.5 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.1.5-armeabi-v7a.apk` | 手机版 6.1.5 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.1.5-armeabi-v7a.apk` | TV 版 6.1.5 — 安卓 5 / 6 老设备 |
+| `siyecao-mobile-android7+-6.1.6-arm64-v8a.apk` | 手机版 6.1.6 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.1.6-armeabi-v7a.apk` | 手机版 6.1.6 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.1.6-arm64-v8a.apk` | TV 版 6.1.6 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.1.6-armeabi-v7a.apk` | TV 版 6.1.6 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.1.6-armeabi-v7a.apk` | 手机版 6.1.6 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.1.6-armeabi-v7a.apk` | TV 版 6.1.6 — 安卓 5 / 6 老设备 |
 | `siyecao-macOS-6.1.5.dmg` | macOS 6.1.5 — Apple 芯片 |
 | `siyecao-windows-6.1.5-win32-x64.zip` | Windows 6.1.5 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
 ## 更新记录
+
+### 6.1.6（安卓）
+- 修复手机流量下影片封面全部变成彩色文字块的问题：图片直连失败后自动通过图片代理重试
+- 封面彻底加载失败时改用统一的默认海报，不再显示「首字色块」样式
+- macOS / Windows 不受影响，版本仍为 6.1.5
 
 ### 6.1.5
 - 点播改为「原源优先」：先用影片原源自带的线路播放，不再一进播放页/详情页就扫描全部源
