@@ -16,16 +16,16 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-|  | 手机版 6.1.8 — 安卓 7 及以上（64 位，主流机型） |
-|  | 手机版 6.1.8 — 安卓 7 及以上（32 位） |
-|  | TV 版 6.1.8 — 安卓电视 / 盒子，安卓 7+（64 位） |
-|  | TV 版 6.1.8 — 安卓电视 / 盒子，安卓 7+（32 位） |
-|  | 手机版 6.1.8 — 安卓 5 / 6 老设备 |
-|  | TV 版 6.1.8 — 安卓 5 / 6 老设备 |
-|  | macOS 6.1.8 — Apple 芯片 |
-|  | Windows 6.1.8 64 位，绿色便携版，解压后运行目录内的  |
-|  | 四叶草同步副服务端 6.4.5（x86_64 软路由） |
-|  | 四叶草同步副服务端 6.4.5（ARM64 软路由） |
+| `siyecao-mobile-android7+-6.1.8-arm64-v8a.apk` | 手机版 6.1.8 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.1.8-armeabi-v7a.apk` | 手机版 6.1.8 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.1.8-arm64-v8a.apk` | TV 版 6.1.8 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.1.8-armeabi-v7a.apk` | TV 版 6.1.8 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.1.8-armeabi-v7a.apk` | 手机版 6.1.8 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.1.8-armeabi-v7a.apk` | TV 版 6.1.8 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.1.8.dmg` | macOS 6.1.8 — Apple 芯片 |
+| `siyecao-windows-6.1.8-win32-x64.zip` | Windows 6.1.8 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `luci-app-siyecao-sync-6.4.5-1-x86_64.ipk` | 四叶草同步副服务端 6.4.5（x86_64 软路由） |
+| `luci-app-siyecao-sync-6.4.5-1-aarch64_generic.ipk` | 四叶草同步副服务端 6.4.5（ARM64 软路由） |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
