@@ -16,18 +16,58 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.1.6-arm64-v8a.apk` | 手机版 6.1.6 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.1.6-armeabi-v7a.apk` | 手机版 6.1.6 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.1.6-arm64-v8a.apk` | TV 版 6.1.6 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.1.6-armeabi-v7a.apk` | TV 版 6.1.6 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.1.6-armeabi-v7a.apk` | 手机版 6.1.6 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.1.6-armeabi-v7a.apk` | TV 版 6.1.6 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.1.6.dmg` | macOS 6.1.6 — Apple 芯片 |
-| `siyecao-windows-6.1.6-win32-x64.zip` | Windows 6.1.6 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-mobile-android7+-6.2.0-arm64.apk` | 手机版 6.2.0 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.2.0-armv7.apk` | 手机版 6.2.0 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.2.0-arm64.apk` | TV 版 6.2.0 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.2.0-armv7.apk` | TV 版 6.2.0 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.2.0-armv7.apk` | 手机版 6.2.0 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.2.0-armv7.apk` | TV 版 6.2.0 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.2.0.dmg` | macOS 6.2.0 — Apple 芯片 |
+| `siyecao-windows-6.2.0-win32-x64.zip` | Windows 6.2.0 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
+## 服务端（路由器版）
+
+- **副服务端**（普通用户自建用）：在 `副服务端/` 文件夹里，文件名形如 `luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`
+- **主服务端**（作者自用，勿分发）：在 `主服务端/` 文件夹里，文件名形如 `luci-app-siyecao-sync-main_6.2.0-1_<架构>.ipk`
+
+在 OpenWrt / iStoreOS 路由器上安装后，进入 LuCI「服务 → 四叶草同步」即可看到管理地址。
+
+**选错架构会报「incompatible with the architectures configured」**。安装前先在路由器 SSH 里执行：
+
+```
+opkg print-architecture
+```
+
+按输出的第一行（本机架构），到对应文件夹里选包：
+
+| 输出架构 | 对应安装包 |
+| --- | --- |
+| `x86_64` | `…_6.2.0-1_x86_64.ipk` |
+| `aarch64_generic` | `…_6.2.0-1_aarch64_generic.ipk` |
+| `aarch64_cortex-a53` | `…_6.2.0-1_aarch64_cortex-a53.ipk` |
+| `aarch64_cortex-a72` | `…_6.2.0-1_aarch64_cortex-a72.ipk` |
+| `arm_cortex-a7` | `…_6.2.0-1_arm_cortex-a7.ipk` |
+| `arm_cortex-a9` | `…_6.2.0-1_arm_cortex-a9.ipk` |
+| `arm_cortex-a15` | `…_6.2.0-1_arm_cortex-a15.ipk` |
+| `arm_cortex-a8` | `…_6.2.0-1_arm_cortex-a8.ipk` |
+
+安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`（普通用户进 `副服务端/` 文件夹拿包）；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
+
 ## 更新记录
+
+### 6.2.0
+- 新增「设备备注名」：在「在其它设备上播放」的设备选择窗口里，可以给任意设备起备注名（如“客厅电视”“书房 Mac”），备注名保存在服务端，安卓手机 / 安卓电视 / macOS / Windows 全平台同步显示
+- 安卓端：设备列表长按即可设置或清除备注名
+- macOS 端：右键设备行选择「设置备注名…」
+- Windows 端：点击设备行右侧 ✎ 或右键设备行
+- 服务端：新增 `POST /device/rename` 接口，备注名写入 `sync.json` 持久化，服务重启不丢失；Node 版与 Go 版数据字段完全兼容
+- 隐私修复：主服务端域名和端口不再回显到任何客户端的服务器地址输入框；主端地址只在客户端内部兜底使用，登录后再退出也不会残留。自建副服务端地址仍会保留，方便下次登录
+- 服务端管理页：OpenWrt / iStoreOS 的 LuCI 页面与 `1986/admin` 管理后台都会显示当前正在运行的服务端版本号，升级 IPK 并重启服务后自动更新
+- 服务端补齐 arm 路由器架构安装包：新增 `aarch64_cortex-a53`、`aarch64_cortex-a72`、`arm_cortex-a7`、`arm_cortex-a9`、`arm_cortex-a15`、`arm_cortex-a8`，修复 arm 设备安装报「incompatible with the architectures configured」
+- 安卓端提速「电影」分类首次加载：抓取与来源补齐改为并行（原来先等来源 3.5 秒才开始抓）；首屏凑够 6 部有效封面就先出结果、其余后台继续补；进入点播页即预热置顶电影池
+- 包含 6.1.8-p1 的全部修复：配置源加载重复提示、跨端同步记录不按进度续播、大部分剧集无弹幕、TV 端分类偏少、分类空白需多次刷新
 
 ### 6.1.6
 - 修复手机流量下影片封面全部变成彩色文字块的问题：图片直连失败后自动通过图片代理重试
@@ -116,3 +156,5 @@
 如果这个项目对你有帮助，欢迎扫码打赏支持作者：
 
 ![打赏](./docs/donate_qr.png)
+
+> AI生成
