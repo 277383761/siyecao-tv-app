@@ -62,8 +62,6 @@ opkg print-architecture
 - macOS 端：右键设备行选择「设置备注名…」
 - Windows 端：点击设备行右侧 ✎ 或右键设备行
 - 服务端：新增 `POST /device/rename` 接口，备注名写入 `sync.json` 持久化，服务重启不丢失；Node 版与 Go 版数据字段完全兼容
-- 登录体验优化：不填服务器地址也可以直接登录同步账号，退出登录后输入框不会残留任何无关地址；自建服务器地址仍会保留，方便下次登录
-- 服务端管理页：OpenWrt / iStoreOS 的 LuCI 页面与 `1986/admin` 管理后台都会显示当前正在运行的服务端版本号，升级 IPK 并重启服务后自动更新
 - 服务端补齐 arm 路由器架构安装包：新增 `aarch64_cortex-a53`、`aarch64_cortex-a72`、`arm_cortex-a7`、`arm_cortex-a9`、`arm_cortex-a15`、`arm_cortex-a8`，修复 arm 设备安装报「incompatible with the architectures configured」
 - 安卓端提速「电影」分类首次加载：抓取与来源补齐改为并行（原来先等来源 3.5 秒才开始抓）；首屏凑够 6 部有效封面就先出结果、其余后台继续补；进入点播页即预热置顶电影池
 - 包含 6.1.8-p1 的全部修复：配置源加载重复提示、跨端同步记录不按进度续播、大部分剧集无弹幕、TV 端分类偏少、分类空白需多次刷新
