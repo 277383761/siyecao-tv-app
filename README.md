@@ -16,14 +16,14 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.2.0-arm64.apk` | 手机版 6.2.0 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.2.0-armv7.apk` | 手机版 6.2.0 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.2.0-arm64.apk` | TV 版 6.2.0 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.2.0-armv7.apk` | TV 版 6.2.0 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.2.0-armv7.apk` | 手机版 6.2.0 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.2.0-armv7.apk` | TV 版 6.2.0 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.2.0.dmg` | macOS 6.2.0 — Apple 芯片 |
-| `siyecao-windows-6.2.0-win32-x64.zip` | Windows 6.2.0 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-mobile-android7+-6.2.1-arm64.apk` | 手机版 6.2.1 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.2.1-armv7.apk` | 手机版 6.2.1 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.2.1-arm64.apk` | TV 版 6.2.1 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.2.1-armv7.apk` | TV 版 6.2.1 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.2.1-armv7.apk` | 手机版 6.2.1 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.2.1-armv7.apk` | TV 版 6.2.1 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.2.1.dmg` | macOS 6.2.1 — Apple 芯片 |
+| `siyecao-windows-6.2.1-win32-x64.zip` | Windows 6.2.1 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -55,6 +55,12 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.2.1
+- 修复跨端「在另一台设备上播放」：对方设备拿不到本机没有的站点或影片 ID 时，自动改用本机源按片名重新定位并起播，不再卡在加载或播放失败
+- 再次推送新影片时强制替换当前正在播放的旧片（同一部影片也会按新指令重新起播），不会出现第二次推送无反应
+- Windows：修复推送指令在界面尚未就绪时被丢弃后不再重试的问题；macOS：影片 ID 为空时自动按片名匹配
+- 安卓 / macOS / Windows 三端同步更新
 
 ### 6.2.0
 - 新增「设备备注名」：在「在其它设备上播放」的设备选择窗口里，可以给任意设备起备注名（如“客厅电视”“书房 Mac”），备注名保存在服务端，安卓手机 / 安卓电视 / macOS / Windows 全平台同步显示
