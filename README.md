@@ -31,6 +31,8 @@
 
 自建同步服务端：在 `副服务端/` 文件夹里，文件名形如 `luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`。
 
+> 客户端 6.2.1 的 GitHub Release 页面也已附带这 8 个副服务端安装包，用户下载客户端时可直接在同页下载，无需另找。
+
 在 OpenWrt / iStoreOS 路由器上安装后，进入 LuCI「服务 → 四叶草同步」即可看到管理地址。
 
 **选错架构会报「incompatible with the architectures configured」**。安装前先在路由器 SSH 里执行：
