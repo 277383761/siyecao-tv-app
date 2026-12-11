@@ -16,12 +16,12 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.2.3-arm64.apk` | 手机版 6.2.3 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.2.3-armv7.apk` | 手机版 6.2.3 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.2.3-arm64.apk` | TV 版 6.2.3 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.2.3-armv7.apk` | TV 版 6.2.3 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.2.3-armv7.apk` | 手机版 6.2.3 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.2.3-armv7.apk` | TV 版 6.2.3 — 安卓 5 / 6 老设备 |
+| `siyecao-mobile-android7+-6.2.4-arm64.apk` | 手机版 6.2.4 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.2.4-armv7.apk` | 手机版 6.2.4 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.2.4-arm64.apk` | TV 版 6.2.4 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.2.4-armv7.apk` | TV 版 6.2.4 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.2.4-armv7.apk` | 手机版 6.2.4 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.2.4-armv7.apk` | TV 版 6.2.4 — 安卓 5 / 6 老设备 |
 | `siyecao-macOS-6.2.3.dmg` | macOS 6.2.3 — Apple 芯片 |
 | `siyecao-windows-6.2.3-win32-x64.zip` | Windows 6.2.3 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
 
@@ -31,7 +31,7 @@
 
 自建同步服务端：在 `副服务端/` 文件夹里，文件名形如 `luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`。
 
-> 客户端 6.2.3 的 GitHub Release 页面也已附带这 8 个副服务端安装包，用户下载客户端时可直接在同页下载，无需另找。
+> 客户端 6.2.4 的 GitHub Release 页面也已附带这 8 个副服务端安装包，用户下载客户端时可直接在同页下载，无需另找。
 
 在 OpenWrt / iStoreOS 路由器上安装后，进入 LuCI「服务 → 四叶草同步」即可看到管理地址。
 
