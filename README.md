@@ -16,14 +16,14 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.2.10-arm64.apk` | 手机版 6.2.10 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.2.10-armv7.apk` | 手机版 6.2.10 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.2.10-arm64.apk` | TV 版 6.2.10 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.2.10-armv7.apk` | TV 版 6.2.10 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.2.10-armv7.apk` | 手机版 6.2.10 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.2.10-armv7.apk` | TV 版 6.2.10 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.2.10.dmg` | macOS 6.2.10 — Apple 芯片 |
-| `siyecao-windows-6.2.10-win32-x64.zip` | Windows 6.2.10 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-mobile-android7+-6.2.11-arm64.apk` | 手机版 6.2.11 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.2.11-armv7.apk` | 手机版 6.2.11 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.2.11-arm64.apk` | TV 版 6.2.11 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.2.11-armv7.apk` | TV 版 6.2.11 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.2.11-armv7.apk` | 手机版 6.2.11 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.2.11-armv7.apk` | TV 版 6.2.11 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.2.11.dmg` | macOS 6.2.11 — Apple 芯片 |
+| `siyecao-windows-6.2.11-win32-x64.zip` | Windows 6.2.11 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -31,7 +31,7 @@
 
 自建同步服务端：在 `副服务端/` 文件夹里，文件名形如 `luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`。
 
-> 客户端 6.2.10 的 GitHub Release 页面也已附带这 8 个副服务端安装包，用户下载客户端时可直接在同页下载，无需另找。
+> 客户端 6.2.11 的 GitHub Release 页面也已附带这 8 个副服务端安装包，用户下载客户端时可直接在同页下载，无需另找。
 
 在 OpenWrt / iStoreOS 路由器上安装后，进入 LuCI「服务 → 四叶草同步」即可看到管理地址。
 
@@ -57,6 +57,12 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.2.11
+- 安卓手机 / TV：「成人内容」开关回到设置主列表，位于「打赏作者」正下方；打赏弹窗恢复为只显示完整收款码，文字清晰、遥控器可达
+- 播放切线放宽：普通播放连续卡住 5 秒、安卓聚合入口 6 秒再切；起播请求 6 秒未出画面再切，出画面后的保护期延长到 12 秒，减少刚开播就被误切（安卓 / macOS / Windows）
+- 「同一条线路 10 秒内缓冲 2 次切线」保持不变，快进 / 快退、自动切线冷却与最大切线次数不变
+- 版本号统一为 6.2.11
 
 ### 6.2.10
 - 修复「所有内置源已失效」后首页空白：内置源改为并发加载，只要有一条可用就立即展示，其余源在后台陆续合并进来；单个源解析失败（如全站都是网盘 / JS 线路）只跳过它，不再误判全部失效，全部失败才走 GitHub 发现 / 本地缓存兜底（安卓 / macOS / Windows 三端统一）
