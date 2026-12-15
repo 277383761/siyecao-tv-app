@@ -24,7 +24,7 @@
 | `siyecao-tv-android5-6-6.3.18-armv7.apk` | TV 版 6.3.18 — 安卓 5 / 6 老设备 |
 | `siyecao-macOS-6.3.18.dmg` | macOS 6.3.18 — Apple 芯片 |
 | `siyecao-windows-6.3.18-win32-x64.zip` | Windows 6.3.18 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
-| `siyecao-ios-6.3.21-unsigned.ipa` | iOS 6.3.21 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
+| `siyecao-ios-6.3.22-unsigned.ipa` | iOS 6.3.22 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -58,6 +58,10 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.22
+- 彻底修好 iOS 播放页顶部按钮点不动：控制条上的 `.onHover` 在 iOS 会把整条全屏容器变成可命中区域，后绘制的底部条把顶部那排按钮的点击全吃掉；iOS 端不再挂 onHover，桌面端保持不变
+- 版本号：iOS 6.3.22（build 6322）
 
 ### 6.3.21
 - iOS 包的 Info.plist 补上 `UIApplicationSceneManifest`：手工组装的 app 缺少场景配置时，可能出现「按钮看得见但点不动」的命中位置偏移
