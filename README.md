@@ -24,7 +24,7 @@
 | `siyecao-tv-android5-6-6.3.18-armv7.apk` | TV 版 6.3.18 — 安卓 5 / 6 老设备 |
 | `siyecao-macOS-6.3.18.dmg` | macOS 6.3.18 — Apple 芯片 |
 | `siyecao-windows-6.3.18-win32-x64.zip` | Windows 6.3.18 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
-| `siyecao-ios-6.3.20-unsigned.ipa` | iOS 6.3.20 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
+| `siyecao-ios-6.3.21-unsigned.ipa` | iOS 6.3.21 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -58,6 +58,11 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.21
+- iOS 包的 Info.plist 补上 `UIApplicationSceneManifest`：手工组装的 app 缺少场景配置时，可能出现「按钮看得见但点不动」的命中位置偏移
+- 播放页加临时点击诊断（仅 iOS 测试版）：点屏幕任意位置会在底部弹出坐标，用于定位点击落点；下一版移除
+- 版本号：iOS 6.3.21（build 6321）
 
 ### 6.3.20
 - 修复 iOS 播放页顶部那一排按钮（返回、剧集列表、弹幕、暂停、投屏、下载）点不动：去掉覆盖在视频上的透明点击层，手势改挂到视频画面上，控制条上的按钮不再被抢点击
