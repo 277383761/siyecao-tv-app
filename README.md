@@ -24,7 +24,7 @@
 | `siyecao-tv-android5-6-6.3.18-armv7.apk` | TV 版 6.3.18 — 安卓 5 / 6 老设备 |
 | `siyecao-macOS-6.3.18.dmg` | macOS 6.3.18 — Apple 芯片 |
 | `siyecao-windows-6.3.18-win32-x64.zip` | Windows 6.3.18 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
-| `siyecao-ios-6.3.22-unsigned.ipa` | iOS 6.3.22 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
+| `siyecao-ios-6.3.23-unsigned.ipa` | iOS 6.3.23 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -58,6 +58,12 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.23
+- iOS 按触屏逻辑改造：原来「鼠标移上去才出现」的按钮全部改为常显——首页/搜索/收藏/下载的封面卡片上的播放、投屏、下载、删除按钮，播放页控制条也不再自动隐藏
+- 播放页点一下画面直接暂停 / 继续（触屏没有悬停，不再用点击切换控制条显隐）
+- 移除 6.3.21 的临时点击坐标提示
+- 版本号：iOS 6.3.23（build 6323）
 
 ### 6.3.22
 - 彻底修好 iOS 播放页顶部按钮点不动：控制条上的 `.onHover` 在 iOS 会把整条全屏容器变成可命中区域，后绘制的底部条把顶部那排按钮的点击全吃掉；iOS 端不再挂 onHover，桌面端保持不变
