@@ -24,7 +24,7 @@
 | `siyecao-tv-android5-6-6.3.18-armv7.apk` | TV 版 6.3.18 — 安卓 5 / 6 老设备 |
 | `siyecao-macOS-6.3.18.dmg` | macOS 6.3.18 — Apple 芯片 |
 | `siyecao-windows-6.3.18-win32-x64.zip` | Windows 6.3.18 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
-| `siyecao-ios-6.3.23-unsigned.ipa` | iOS 6.3.23 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
+| `siyecao-ios-6.3.24-unsigned.ipa` | iOS 6.3.24 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -58,6 +58,10 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.24
+- 封面卡片中间的播放按钮改成和右上角投屏、右下角下载一致的样式（半透明黑底 + 白色描边、白色图标），不再用实心绿色，整块封面更统一
+- 版本号：iOS 6.3.24（build 6324）
 
 ### 6.3.23
 - iOS 按触屏逻辑改造：原来「鼠标移上去才出现」的按钮全部改为常显——首页/搜索/收藏/下载的封面卡片上的播放、投屏、下载、删除按钮，播放页控制条也不再自动隐藏
