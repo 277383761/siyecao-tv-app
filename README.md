@@ -22,9 +22,9 @@
 | `siyecao-tv-android7+-6.3.18-armv7.apk` | TV 版 6.3.18 — 安卓电视 / 盒子，安卓 7+（32 位） |
 | `siyecao-mobile-android5-6-6.3.18-armv7.apk` | 手机版 6.3.18 — 安卓 5 / 6 老设备 |
 | `siyecao-tv-android5-6-6.3.18-armv7.apk` | TV 版 6.3.18 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.3.25.dmg` | macOS 6.3.25 — Apple 芯片 |
-| `siyecao-windows-6.3.18-win32-x64.zip` | Windows 6.3.18 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
-| `siyecao-ios-6.3.25-unsigned.ipa` | iOS 6.3.25 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
+| `siyecao-macOS-6.3.26.dmg` | macOS 6.3.26 — Apple 芯片 |
+| `siyecao-windows-6.3.26-win32-x64.zip` | Windows 6.3.26 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-ios-6.3.26-unsigned.ipa` | iOS 6.3.26 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -58,6 +58,12 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.26
+- macOS 封面播放按钮恢复原来的大小（42pt），样式保留半透明黑底 + 白色描边，仍然只在鼠标移到封面上时出现
+- Windows 同步：封面播放按钮同样保持原来的大小，样式改为与 macOS 一致的半透明黑底 + 白色描边（原来实心绿底）
+- iOS 保持 26pt 小尺寸不变
+- 版本号：iOS / macOS 6.3.26（build 6326）、Windows 6.3.26
 
 ### 6.3.25
 - 封面卡片中间的播放按钮缩到和右上角投屏、右下角下载同样的 26pt 大小，样式一致（半透明黑底 + 白色描边）
