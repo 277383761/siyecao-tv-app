@@ -16,10 +16,10 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.3.18-arm64.apk` | 手机版 6.3.18 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.3.18-armv7.apk` | 手机版 6.3.18 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.3.18-arm64.apk` | TV 版 6.3.18 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.3.18-armv7.apk` | TV 版 6.3.18 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android7+-6.3.19-arm64.apk` | 手机版 6.3.19 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.3.19-armv7.apk` | 手机版 6.3.19 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.3.19-arm64.apk` | TV 版 6.3.19 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.3.19-armv7.apk` | TV 版 6.3.19 — 安卓电视 / 盒子，安卓 7+（32 位） |
 | `siyecao-mobile-android5-6-6.3.19-armv7.apk` | 手机版 6.3.19 — 安卓 5 / 6 老设备（修复安卓 5 启动闪退） |
 | `siyecao-tv-android5-6-6.3.19-armv7.apk` | TV 版 6.3.19 — 安卓 5 / 6 老设备（修复安卓 5 启动闪退） |
 | `siyecao-macOS-6.3.26.dmg` | macOS 6.3.26 — Apple 芯片 |
@@ -59,10 +59,10 @@ opkg print-architecture
 
 ## 更新记录
 
-### 6.3.19（安卓 5 / 6 版）
+### 6.3.19（安卓全端）
 - 修复安卓 5 电视安装后一启动就闪退：`App.isMainProcess()` 里用了 `getSystemService(ActivityManager.class)`，这个重载是 Android 6（API 23）才有的，安卓 5 调用会抛 `NoSuchMethodError`；而这段在 `App.onCreate` 里就会执行，所以表现为装上直接闪退。已改为字符串版 `getSystemService(ACTIVITY_SERVICE)`
-- 仅影响安卓 5 / 6 兼容包（手机版 + TV 版），安卓 7+ 与其它端代码未变
-- 版本号：安卓 5/6 版 6.3.19（versionCode 63182）
+- 修复打开播放页崩溃（NullPointerException: `View.setOnClickListener` on a null object reference）：手机版布局 `layout-sw600dp/activity_video.xml` 少了「下载」按钮 `detail_download`，而代码在 `VideoActivity.initEvent()` 里无条件给它绑点击事件；平板 / 电视盒子（宽高 ≥ 600dp）会命中这个布局，于是打开任意影片就闪退。已补齐该按钮
+- 版本号：安卓全端 6.3.19（versionCode 63182）
 
 ### 6.3.26
 - macOS 封面播放按钮恢复原来的大小（42pt），样式保留半透明黑底 + 白色描边，仍然只在鼠标移到封面上时出现
