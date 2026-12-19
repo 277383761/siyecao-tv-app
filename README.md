@@ -16,12 +16,12 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.3.19-arm64.apk` | 手机版 6.3.19 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.3.19-armv7.apk` | 手机版 6.3.19 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.3.19-arm64.apk` | TV 版 6.3.19 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.3.19-armv7.apk` | TV 版 6.3.19 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.3.19-armv7.apk` | 手机版 6.3.19 — 安卓 5 / 6 老设备（修复安卓 5 启动闪退） |
-| `siyecao-tv-android5-6-6.3.19-armv7.apk` | TV 版 6.3.19 — 安卓 5 / 6 老设备（修复安卓 5 启动闪退） |
+| `siyecao-mobile-android7+-6.3.26-arm64.apk` | 手机版 6.3.26 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.3.26-armv7.apk` | 手机版 6.3.26 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.3.26-arm64.apk` | TV 版 6.3.26 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.3.26-armv7.apk` | TV 版 6.3.26 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.3.26-armv7.apk` | 手机版 6.3.26 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.3.26-armv7.apk` | TV 版 6.3.26 — 安卓 5 / 6 老设备 |
 | `siyecao-macOS-6.3.26.dmg` | macOS 6.3.26 — Apple 芯片 |
 | `siyecao-windows-6.3.26-win32-x64.zip` | Windows 6.3.26 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
 | `siyecao-ios-6.3.26-unsigned.ipa` | iOS 6.3.26 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
@@ -58,6 +58,11 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.26（安卓全端）
+- TV 端彻底移除开机自启动：删掉 `BOOT_COMPLETED` / `QUICKBOOT_POWERON` 开机广播（`BootReceiver`）与 `RECEIVE_BOOT_COMPLETED` 权限，修复部分 TCL 电视开机后偶发黑屏、既不进系统桌面也不进 App 的问题
+- 设置页同步删除「开机自启动」菜单项
+- 版本号：安卓手机端 / TV 端（含安卓 5 / 6 版）统一为 6.3.26（versionCode 63260），与 iOS / macOS / Windows 对齐
 
 ### 6.3.19（安卓全端）
 - 修复安卓 5 电视安装后一启动就闪退：`App.isMainProcess()` 里用了 `getSystemService(ActivityManager.class)`，这个重载是 Android 6（API 23）才有的，安卓 5 调用会抛 `NoSuchMethodError`；而这段在 `App.onCreate` 里就会执行，所以表现为装上直接闪退。已改为字符串版 `getSystemService(ACTIVITY_SERVICE)`
