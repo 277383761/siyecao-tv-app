@@ -16,15 +16,15 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.3.26-arm64.apk` | 手机版 6.3.26 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.3.26-armv7.apk` | 手机版 6.3.26 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.3.26-arm64.apk` | TV 版 6.3.26 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.3.26-armv7.apk` | TV 版 6.3.26 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.3.26-armv7.apk` | 手机版 6.3.26 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.3.26-armv7.apk` | TV 版 6.3.26 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.3.26.dmg` | macOS 6.3.26 — Apple 芯片 |
-| `siyecao-windows-6.3.26-win32-x64.zip` | Windows 6.3.26 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
-| `siyecao-ios-6.3.26-unsigned.ipa` | iOS 6.3.26 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
+| `siyecao-mobile-android7+-6.3.27-arm64.apk` | 手机版 6.3.27 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.3.27-armv7.apk` | 手机版 6.3.27 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.3.27-arm64.apk` | TV 版 6.3.27 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.3.27-armv7.apk` | TV 版 6.3.27 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.3.27-armv7.apk` | 手机版 6.3.27 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.3.27-armv7.apk` | TV 版 6.3.27 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.3.27.dmg` | macOS 6.3.27 — Apple 芯片 |
+| `siyecao-windows-6.3.27-win32-x64.zip` | Windows 6.3.27 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-ios-6.3.27-unsigned.ipa` | iOS 6.3.27 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -58,6 +58,12 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.27（全端）
+- 修复安卓 5 偶发崩溃：代码里剩余的 `getSystemService(Xxx.class)` 调用（API 23 才有的重载）在安卓 5 上会抛 `NoSuchMethodError`，已全部换成字符串版并加空值保护（启动清理运行时、重启应用、播放异常抓日志、播放按钮面板、模块安装通知、更新通知）
+- 修复开启成人开关后，遥控向右翻出的新分类只显示分类标题、内容一直刷不出来：原来每个分类页都会在共享任务线程池（仅 5 条线程）里阻塞等待聚合结果最多 22 秒，分类变多后线程被占满；现在聚合分类改为异步回调，当前高亮分类走专属线程，其余分类走后台池，旧分类扫完当前批次就让出线程
+- 修复点播页取当前分类 Fragment 时用 `instantiateItem` 造成的重复 add 事务崩溃（低端电视易触发），改为按 fragment tag 查找；分类芯片适配器补越界保护
+- 版本号：安卓手机端 / TV 端（含安卓 5 / 6 版）/ iOS / macOS / Windows 统一为 6.3.27（安卓 versionCode 63270）
 
 ### 6.3.26（安卓全端）
 - TV 端彻底移除开机自启动：删掉 `BOOT_COMPLETED` / `QUICKBOOT_POWERON` 开机广播（`BootReceiver`）与 `RECEIVE_BOOT_COMPLETED` 权限，修复部分 TCL 电视开机后偶发黑屏、既不进系统桌面也不进 App 的问题
