@@ -16,15 +16,15 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.3.28-arm64.apk` | 手机版 6.3.28 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.3.28-armv7.apk` | 手机版 6.3.28 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.3.28-arm64.apk` | TV 版 6.3.28 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.3.28-armv7.apk` | TV 版 6.3.28 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.3.28-armv7.apk` | 手机版 6.3.28 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.3.28-armv7.apk` | TV 版 6.3.28 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.3.28.dmg` | macOS 6.3.28 — Apple 芯片 |
-| `siyecao-windows-6.3.28-win32-x64.zip` | Windows 6.3.28 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
-| `siyecao-ios-6.3.28-unsigned.ipa` | iOS 6.3.28 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
+| `siyecao-mobile-android7+-6.3.29-arm64.apk` | 手机版 6.3.29 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.3.29-armv7.apk` | 手机版 6.3.29 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.3.29-arm64.apk` | TV 版 6.3.29 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.3.29-armv7.apk` | TV 版 6.3.29 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.3.29-armv7.apk` | 手机版 6.3.29 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.3.29-armv7.apk` | TV 版 6.3.29 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.3.29.dmg` | macOS 6.3.29 — Apple 芯片 |
+| `siyecao-windows-6.3.29-win32-x64.zip` | Windows 6.3.29 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-ios-6.3.29-unsigned.ipa` | iOS 6.3.29 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -58,6 +58,15 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.29（全端）「过滤无用分类」
+- 对主源（69 个站点）逐个分类实测了 1724 个分类请求：**181 个分类确认有内容**（含 24 个成人分类），57 个分类全网都是空列表
+- 这 181 个有内容的分类做成内置固定分类列表随客户端发布：打开点播即一次性显示全部分类，顺序固定（电影类 → 剧集 → 综艺 → 动漫 → 纪录片 → 4K → 其它 → 成人分类最后）
+- 安卓 TV 端不再需要遥控器滑到末尾才分批加载分类；安卓手机端、macOS、Windows 同步改为一次性显示全部分类
+- 分类内容直接按内置的「站点 + 分类 id」抓取，不等站点首页发现完成，点分类马上有片；配置里没有对应线路的分类不显示，避免点进去全空
+- 成人内容开关继续生效：关闭时成人分类不出现也加载不到内容；打开后才出现（固定排在最后）
+- 其它线路完全不同的配置源仍走原来的自动发现，不会因固定列表而少分类
+- 版本号：安卓手机 / TV（含安卓 5 / 6 版）/ iOS / macOS / Windows 统一 6.3.29（安卓 versionCode 63290）
 
 ### 6.3.28（全端）
 - 修复 6.3.27 在安卓 5 / 6 上打开点播分类必崩：`java.util.concurrent.CompletableFuture` 在安卓 5/6 不存在、反糖库也不回填，运行时报 `NoClassDefFoundError`；聚合层分类任务改为自研轻量等待器
