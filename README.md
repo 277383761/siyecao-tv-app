@@ -16,15 +16,15 @@
 
 | 文件 | 适用设备 |
 | --- | --- |
-| `siyecao-mobile-android7+-6.3.27-arm64.apk` | 手机版 6.3.27 — 安卓 7 及以上（64 位，主流机型） |
-| `siyecao-mobile-android7+-6.3.27-armv7.apk` | 手机版 6.3.27 — 安卓 7 及以上（32 位） |
-| `siyecao-tv-android7+-6.3.27-arm64.apk` | TV 版 6.3.27 — 安卓电视 / 盒子，安卓 7+（64 位） |
-| `siyecao-tv-android7+-6.3.27-armv7.apk` | TV 版 6.3.27 — 安卓电视 / 盒子，安卓 7+（32 位） |
-| `siyecao-mobile-android5-6-6.3.27-armv7.apk` | 手机版 6.3.27 — 安卓 5 / 6 老设备 |
-| `siyecao-tv-android5-6-6.3.27-armv7.apk` | TV 版 6.3.27 — 安卓 5 / 6 老设备 |
-| `siyecao-macOS-6.3.27.dmg` | macOS 6.3.27 — Apple 芯片 |
-| `siyecao-windows-6.3.27-win32-x64.zip` | Windows 6.3.27 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
-| `siyecao-ios-6.3.27-unsigned.ipa` | iOS 6.3.27 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
+| `siyecao-mobile-android7+-6.3.28-arm64.apk` | 手机版 6.3.28 — 安卓 7 及以上（64 位，主流机型） |
+| `siyecao-mobile-android7+-6.3.28-armv7.apk` | 手机版 6.3.28 — 安卓 7 及以上（32 位） |
+| `siyecao-tv-android7+-6.3.28-arm64.apk` | TV 版 6.3.28 — 安卓电视 / 盒子，安卓 7+（64 位） |
+| `siyecao-tv-android7+-6.3.28-armv7.apk` | TV 版 6.3.28 — 安卓电视 / 盒子，安卓 7+（32 位） |
+| `siyecao-mobile-android5-6-6.3.28-armv7.apk` | 手机版 6.3.28 — 安卓 5 / 6 老设备 |
+| `siyecao-tv-android5-6-6.3.28-armv7.apk` | TV 版 6.3.28 — 安卓 5 / 6 老设备 |
+| `siyecao-macOS-6.3.28.dmg` | macOS 6.3.28 — Apple 芯片 |
+| `siyecao-windows-6.3.28-win32-x64.zip` | Windows 6.3.28 64 位，绿色便携版，解压后运行目录内的 `四叶草TV.exe` |
+| `siyecao-ios-6.3.28-unsigned.ipa` | iOS 6.3.28 — iPhone / iPad（iOS 17+），未签名包，需用 Sideloadly / AltStore 之类工具签名后安装 |
 
 > 安装前请先卸载旧版本，或直接覆盖安装。电视端遇到解析失败时优先尝试 32 位版本。
 
@@ -58,6 +58,12 @@ opkg print-architecture
 安装命令：`opkg install ./luci-app-siyecao-sync_6.2.0-1_<架构>.ipk`；安装完在 LuCI 页面点「重启服务 + 刷新页面」。
 
 ## 更新记录
+
+### 6.3.28（全端）
+- 修复 6.3.27 在安卓 5 / 6 上打开点播分类必崩：`java.util.concurrent.CompletableFuture` 在安卓 5/6 不存在、反糖库也不回填，运行时报 `NoClassDefFoundError`；聚合层分类任务改为自研轻量等待器
+- 分类栏剔除 55 个实测无内容的分类（24 个内置配置源、94 个可返回分类的站点、266 个分类名实测），翻分类不再点到空列表
+- 全端图标统一为绿色四叶草 logo 并倒圆 28%，重新生成安卓各密度、macOS `.icns`、Windows `.ico`、iOS `.appiconset` 全部尺寸
+- 版本号：安卓手机 / TV（含安卓 5 / 6 版）/ iOS / macOS / Windows 统一 6.3.28（安卓 versionCode 63280）
 
 ### 6.3.27（全端）
 - 修复安卓 5 偶发崩溃：代码里剩余的 `getSystemService(Xxx.class)` 调用（API 23 才有的重载）在安卓 5 上会抛 `NoSuchMethodError`，已全部换成字符串版并加空值保护（启动清理运行时、重启应用、播放异常抓日志、播放按钮面板、模块安装通知、更新通知）
